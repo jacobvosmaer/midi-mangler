@@ -22,7 +22,6 @@ loop:
 			i = 0;
 			ledyellow(0);
 			ledgreen(1);
-			uart_tx(MIDI_NOTE_ON | midichannel);
 		}
 	}
 	if (uart_rx(&b)) {
@@ -48,6 +47,8 @@ loop:
 					i = 0;
 			}
 			if (status == MIDI_NOTE_ON && msg.data[1]) {
+				if (!i)
+					uart_tx(MIDI_NOTE_ON | midichannel);
 				out[i] = (sequence[i] + msg.data[0]) % 128;
 				uart_tx(out[i]);
 				uart_tx(msg.data[1]);
