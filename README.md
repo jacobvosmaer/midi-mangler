@@ -35,3 +35,6 @@ There are multiple firmwares in this repository, organized into subdirectories.
 
 - [TX81Z DEC/INC buttons via rotary encoder](tx81z-dec-inc/)
 - [Micro-tuning and velocity mapping](microtune/)
+- [MIDI clock generator](clock/)
+- [101-style sequencer advanced by incoming notes](sequencer/)
+- [DX11/TX81Z micro tuning generator](dx11stretch/)
